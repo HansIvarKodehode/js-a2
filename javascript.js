@@ -122,6 +122,8 @@ function nightyNigth(name, time) {
     return `God dag ${name}`;
   } else if (time > 17 && time <= 23) {
     return `God kveld ${name}`;
+  } else {
+    return "invalid time slot";
   }
 }
 

@@ -110,18 +110,18 @@ console.log("---------------");
 console.log(`task ${task++}`);
 
 function nightyNigth(name, time) {
-  if (!time) {
-    return "error, no time given";
-  } else if (time < 0 || time > 23) {
+  if (time <= 0 || time >= 23) {
     return `Ugyldig tid`;
-  } else if (time >= 0 && time <= 5) {
+  } else if (time > 0 && time <= 5) {
     return `God natt ${name}`;
   } else if (time > 5 && time <= 11) {
     return `God morgen ${name}`;
   } else if (time > 11 && time <= 17) {
     return `God dag ${name}`;
-  } else if (time > 17 && time <= 23) {
+  } else if (time > 17 && time < 23) {
     return `God kveld ${name}`;
+  } else if (!time) {
+    return "error, no time given";
   } else {
     return "invalid time slot";
   }
@@ -132,7 +132,11 @@ console.log(nightyNigth("bob", 2));
 console.log(nightyNigth("jerry", 10));
 console.log(nightyNigth("knuth", 12));
 console.log(nightyNigth("OJ", 22));
+console.log(nightyNigth("OJ", 23));
+console.log(nightyNigth("OJ", 22.999));
 console.log(nightyNigth("perry"));
+console.log(nightyNigth("perry", 2000));
+console.log(nightyNigth("perry", 0));
 
 console.log("---------------");
 /******************************************************************************
